@@ -494,8 +494,9 @@ outside the interval of `level` ``= 1 - α``, up to the resolution of the replic
   ``|z_0| = 0.15``, but 0.06 for ``|z_0| = 0.6``. To reject strongly off-centre cases,
   use more replicates or `method=:null`.
 
-**`method=:null`** follows the first guideline of Hall & Wilson (1991): it resamples under
-the hypothesis.
+**`method=:null`** is a parametric bootstrap likelihood-ratio test (McLachlan, 1987;
+Davison & Hinkley, 1997, Sec. 4.2.3), with the cost in place of the log-likelihood. Its
+replicates are drawn under the hypothesis, as Hall & Wilson (1991) recommend.
 
 * The parameters are refitted with `name` fixed at `value`, and the replicates are drawn
   from that constrained collapse.
@@ -537,6 +538,12 @@ julia> round(pvalue(b, :a => 1.1); digits=3)
 - B. Efron, *Better bootstrap confidence intervals*, J. Am. Stat. Assoc. **82**, 171
   (1987),
   [doi:10.1080/01621459.1987.10478410](https://doi.org/10.1080/01621459.1987.10478410).
+- G. J. McLachlan, *On bootstrapping the likelihood ratio test statistic for the number of
+  components in a normal mixture*, Appl. Stat. **36**, 318 (1987),
+  [doi:10.2307/2347790](https://doi.org/10.2307/2347790).
+- A. C. Davison and D. V. Hinkley, *Bootstrap Methods and their Application*, Cambridge
+  University Press (1997), Sec. 4.2.3,
+  [doi:10.1017/CBO9780511802843](https://doi.org/10.1017/CBO9780511802843).
 - P. Hall and S. R. Wilson, *Two guidelines for bootstrap hypothesis testing*, Biometrics
   **47**, 757 (1991), [doi:10.2307/2532163](https://doi.org/10.2307/2532163).
 """
